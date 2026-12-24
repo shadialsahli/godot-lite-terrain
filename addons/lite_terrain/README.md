@@ -1,8 +1,8 @@
-# LiteTerrain 0.4.1
+# LiteTerrain 0.4.3
 
-إصلاح 0.4.1: «تعديل الصور» يفتح نافذة مستقلة تحتوي الخامات الأربع وأزرار «اختيار صورة»، دون الاعتماد على ظهور لوحة المحرر السفلية.
+الجديد في 0.4.3 هو توسيع الأرض مع الحفاظ على الرسم والارتفاعات والنباتات، وتحديث صور الخامات بعد تبديلها أو إعادة استيرادها بالاسم نفسه.
 
-إضافة تضاريس خفيفة لغودوت 4.7.1. هذه الحزمة تحتوي الإضافة فقط؛ لا تحتوي مشروعًا أو ديمو.
+إضافة تضاريس خفيفة لغودوت 4. هذه الحزمة تحتوي الإضافة فقط؛ لا تحتوي مشروعًا أو ديمو.
 
 ## التركيب والتحديث
 
@@ -12,7 +12,7 @@
 
 ## الاستخدام
 
-- الخامات: المس عشب/صخر/رمل/ثلج أسفل المنظور لاختيار خامة الرسم. «تعديل الصور» لتعيين الصور الخاصة بك.
+- الخامات: المس عشب/صخر/رمل/ثلج أسفل المنظور لاختيار خامة الرسم. من «تعديل الصور» اضغط «اختيار صورة» تحت الخامة المطلوبة واختر صورة مستوردة في المشروع. يتغيّر كل موضع مرسوم بهذه الخامة فورًا. إذا لم تستخدمها من قبل، ارسم بها لرؤية النتيجة.
 - التشكيل: رفع/خفض، تسوية، تنعيم، رسم ورش. «الفرشاة» يضبط الشكل والحجم والقوة؛ يمكن إدخال قوة أكبر من حد المنزلق يدويًا. «عكس» أو Ctrl أثناء الرسم يعكس الأداة، وShift ينعّم.
 - العشب: المس «عشب / نباتات» في الشريط الجانبي ثم ارسم. يتم تفعيل العشب الافتراضي تلقائيًا عند أول اختيار. اختر صورة عشب شفافة أو مشهد Node3D من الأنسبكتر. الصور تتحول إلى بطاقتين متقاطعتين X.
 - «عدد التوزيع العشوائي» يوزع العدد المحدد على الخريطة كلها؛ البذرة تثبّت توزيعها. الرسم اليدوي إضافي إلى العدد التلقائي. القيمة صفر تمسح التوزيع التلقائي وتبقي الرسم اليدوي. الحد الإجمالي 5000 نبتة.
@@ -25,16 +25,16 @@
 
 اضغط «توليد تضاريس». اختر مساحة 64 أو 128 أو 256 مترًا وعدّل الإعدادات لرؤية مجسم ثلاثي الأبعاد قبل التنفيذ. اسحب للدوران، استخدم العجلة أو إصبعين للتقريب، وShift مع السحب للإزاحة. العمود الأيسر قابل للتمرير وأزرار تطبيق/إلغاء ثابتة أسفل النافذة.
 
-التعديلات لا تغيّر الأرض حتى الضغط على «تطبيق». الإلغاء يترك المشهد كما هو. التراجع بعد التطبيق يعيد الحجم والارتفاعات والخامات والنباتات. تغيير الحجم يعيد توزيع بيانات الطلاء والنباتات نسبيًا على الحجم الجديد. البحر عنصر معاينة فقط. التعرية تنعيم انتشار مبسّط وليست محاكاة مياه. معاينة 256 مترًا تقلل كثافة عرض الشبكة، بينما يحتفظ التطبيق ببيانات الارتفاع الكاملة.
+التعديلات لا تغيّر الأرض حتى الضغط على «تطبيق». الإلغاء يترك المشهد كما هو. التراجع بعد التطبيق يعيد الحجم والارتفاعات والخامات والنباتات. عند اختيار حجم أكبر، تمتد الأرض من أصل العقدة باتجاه المحورين المحليين ‎+X و‎+Z. يبقى الطلاء والنباتات في أماكنها وتبدأ المساحة الجديدة بالخامة الأولى. خيار «حفظ الارتفاعات عند التوسيع» مفعّل افتراضيًا ويحافظ على سطح الأرض القديم وتصادمه، مع تدرّج الارتفاع في أول 16 مترًا من المساحة الجديدة. ألغِ الخيار لتوليد ارتفاعات جديدة للخريطة بأكملها. عند التصغير يُعاد توزيع الطلاء والنباتات نسبيًا كما في السابق. البحر عنصر معاينة فقط. التعرية تنعيم انتشار مبسّط وليست محاكاة مياه. معاينة 256 مترًا تقلل كثافة عرض الشبكة، بينما يحتفظ التطبيق ببيانات الارتفاع الكاملة.
 
 ## الأداء وحدود الاختبار
 
 ابدأ بمساحة 64 مترًا على الهواتف المتوسطة. شبكة الأرض تستخدم LOD تلقائيًا أثناء اللعب، وتستخدم التفاصيل الكاملة في المحرر لدقة الفرشاة. الخامات تحصل على mipmaps. العشب المصوّر مجمّع في MultiMesh ويخفّ عدد العناصر البعيدة ثم تختفي بحسب المسافة. المشاهد الحقيقية تختفي حسب المسافة، وتستفيد من LOD المستورد في مجسماتها إن وجد؛ لا تصنع الإضافة مجسمًا مبسطًا جديدًا لأي مشهد عشوائي.
 
-اختُبرت على Godot 4.7.1 في Windows مع Compatibility/OpenGL، بما في ذلك أحداث اللمس الاصطناعية والحفظ والتراجع والتصادم والرسم بعد التكبير والتدوير. لم تُختبر على هاتف Android فعلي؛ أداء المشاهد النباتية المعقدة يعتمد على محتواها والجهاز. النباتات التي لم تحفظها الإصدارات القديمة ضمن بيانات المشهد لا يمكن استرجاعها تلقائيًا.
+اختُبر الإصدار 0.4.3 على Godot 4.7.1 و4.7.2 و4.8 في Windows، بما في ذلك تبديل الصور والتوسيع والحفظ والتراجع والتصادم. اختُبر العرض على Godot 4.8 باستخدام Compatibility/OpenGL. لم تُختبر على هاتف Android فعلي؛ أداء المشاهد النباتية المعقدة يعتمد على محتواها والجهاز. النباتات التي لم تحفظها الإصدارات القديمة ضمن بيانات المشهد لا يمكن استرجاعها تلقائيًا.
 
 ## English quick start
 
-Extract into your project so the addon lives at `res://addons/lite_terrain`, then enable LiteTerrain in Project Settings → Plugins. Select a LiteTerrain node and choose English in its toolbar. Tap a texture swatch to paint; tap Foliage brush to start planting. The Inspector controls grass textures, Node3D scenes, random counts, slope alignment and collision. Invert erases, and editor undo/redo also covers foliage.
+Extract into your project so the addon lives at `res://addons/lite_terrain`, then enable LiteTerrain in Project Settings → Plugins. Select a LiteTerrain node and choose English in its toolbar. Use Edit images → Choose image to replace the texture on an existing layer. Reimporting an image with the same name refreshes the painted surface. Tap a texture swatch to paint; tap Foliage brush to start planting. The Inspector controls grass textures, Node3D scenes, random counts, slope alignment and collision. Invert erases, and editor undo/redo also covers foliage.
 
-Generate terrain opens an isolated 3D preview with map size and noise controls. Scroll the settings column; Apply and Cancel remain at the bottom. Apply preserves texture painting and supports undo including size changes. Sea is preview-only; erosion is lightweight diffusion. Grass uses clustered density LOD; scene vegetation uses distance culling and any mesh LOD already imported. Verified on Windows Godot 4.7.1 Compatibility, not on physical Android hardware. Back up your project before replacing an older addon.
+Generate terrain opens an isolated 3D preview with map size and noise controls. Scroll the settings column; Apply and Cancel remain at the bottom. Expanding adds land along local +X and +Z without moving paint or plants. New land starts with the first texture. Keep heights when expanding preserves the existing surface and blends the new heights over the first 16 meters. Uncheck it to regenerate all heights. Downsizing still fits paint and plants to the smaller map. Apply supports undo including size changes. Sea is preview-only; erosion is lightweight diffusion. Grass uses clustered density LOD; scene vegetation uses distance culling and any mesh LOD already imported. Tested on Windows with Godot 4.7.1, 4.7.2 and 4.8. The rendering check used Godot 4.8 Compatibility. Android hardware remains untested. Back up your project before replacing an older addon.

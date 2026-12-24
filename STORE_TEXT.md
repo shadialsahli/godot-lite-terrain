@@ -1,32 +1,35 @@
-# Asset Library submission draft
+# [LiteTerrain on the Godot Asset Store](https://store.godotengine.org/asset/alsahly/lite-terrain/)
 
-These URLs assume the repository is published under the name below. They are not live until upload is complete.
+[Source](https://github.com/shadialsahli/godot-lite-terrain) · MIT · Godot 4.7.1 – 4.8
 
-- Asset name: LiteTerrain
-- Version: 0.4.1
-- Category: 3D Tools (Addon)
-- Godot version: 4.7, if offered by the form; tested with 4.7.1. Do not claim compatibility with an earlier version without testing it.
-- License: MIT
-- Repository host: GitHub
-- Repository URL: https://github.com/shadialsahli/godot-lite-terrain
-- Issues URL: https://github.com/shadialsahli/godot-lite-terrain/issues
-- Download commit: Copy the full commit SHA from GitHub AFTER uploading all files. Do not use a placeholder.
-- Icon URL: https://raw.githubusercontent.com/shadialsahli/godot-lite-terrain/main/addons/lite_terrain/icon.png
-- Screenshot URL: https://raw.githubusercontent.com/shadialsahli/godot-lite-terrain/main/docs/generator-preview.png
-- Screenshot URL: https://raw.githubusercontent.com/shadialsahli/godot-lite-terrain/main/docs/texture-window.png
+## LiteTerrain 0.4.3
 
-## Description
+### Expand a map without stretching your work
 
-LiteTerrain is a lightweight terrain editor addon with English and Arabic interfaces and touch-friendly controls.
+In **Generate terrain**, select a larger size and leave **Keep heights when expanding** enabled. Going from 64 to 128 or 256 meters adds land along local +X and +Z. The original ground, collision surface, painted layers and plants stay in place. New land starts with the first texture and blends into the generated heights over the first 16 meters.
 
-Sculpt and smooth terrain, paint four texture layers, and generate maps with a 3D preview before applying changes. Paint grass using crossed texture cards or Node3D scenes, or scatter a chosen number of plants. Terrain edits, foliage painting and generation support undo and redo.
+Turn the option off to regenerate heights across the whole map. Downsizing still scales paint and plant positions to fit. This update cannot reconstruct a map stretched and saved in an older version.
 
-Features include 64, 128 and 256 meter maps, runtime terrain mesh LOD, texture mipmaps, clustered grass density LOD, and full-map or player-following collision. Scene vegetation supports distance culling and existing imported mesh LOD. The addon does not require native extensions.
+### Replace terrain textures
 
-Tested with Godot 4.7.1 on Windows using the Compatibility renderer. Designed with mobile editing in mind, but not yet tested on physical Android hardware. Erosion uses lightweight diffusion; the preview sea is not added to the scene.
+Choose **Edit images → Choose image** under the layer you want to replace. The swatches and painted areas update together, including after reimporting an image under the same name. An invalid image leaves the previous texture in place and shows a message. Texture changes and expansion support undo and redo.
 
-Install addons/lite_terrain, enable LiteTerrain in Project Settings > Plugins, and select a LiteTerrain node. Read the included bilingual manual for controls and setup.
+### Installing the update
 
-Developed with AI assistance. Released under the MIT License by ALSAHLY.
+Back up your project, close Godot, replace `addons/lite_terrain` and reopen the project. The GitHub package now includes the missing plugin entry script. Tested on Windows with Godot 4.7.1, 4.7.2 and 4.8, including full-map and player-following collision. Android hardware remains untested.
 
-إضافة تضاريس خفيفة بواجهة عربية وإنجليزية، تدعم تشكيل الأرض ورسم الخامات والنباتات والتوليد مع معاينة ثلاثية الأبعاد والتراجع والإعادة. اختُبرت على Windows ولم تُختبر بعد على هاتف فعلي.
+---
+
+### توسيع الخريطة مع الحفاظ على عملك
+
+من «توليد تضاريس» اختر حجمًا أكبر واترك «حفظ الارتفاعات عند التوسيع» مفعّلًا. عند الانتقال من 64 إلى 128 أو 256 مترًا، تُضاف أرض جديدة باتجاه المحورين المحليين ‎+X و‎+Z. تبقى ارتفاعات الأرض القديمة وتصادمها والطلاء والنباتات في أماكنها. تبدأ المساحة الجديدة بالخامة الأولى وتتدرّج الارتفاعات في أول 16 مترًا منها.
+
+ألغِ الخيار لإعادة توليد ارتفاعات الخريطة بالكامل. عند التصغير، يبقى الطلاء والنباتات موزّعين نسبيًا على الحجم الأصغر. إذا حفظت خريطة متمدّدة بإصدار سابق، استخدم نسخة احتياطية لاستعادة شكلها الأصلي.
+
+### تبديل صور الخامات
+
+من «تعديل الصور» اضغط «اختيار صورة» تحت الخامة المطلوبة. تتحدّث المعاينة والمناطق المرسومة معًا، حتى بعد إعادة استيراد صورة بالاسم نفسه. إذا تعذّر تحميل الصورة تظهر رسالة وتبقى الخامة السابقة. يمكنك التراجع عن تبديل الصور والتوسيع وإعادتهما.
+
+### تثبيت التحديث
+
+خذ نسخة احتياطية، أغلق Godot، استبدل مجلد `addons/lite_terrain` وأعد فتح المشروع. أضفنا ملف تشغيل الإضافة المفقود إلى حزمة GitHub. اختبرنا التحديث على Windows في Godot 4.7.1 و4.7.2 و4.8، بما في ذلك التصادم على كامل الخريطة وحول اللاعب. لم نختبره على هاتف Android فعلي.

@@ -8,9 +8,14 @@ const CHUNK := 32
 @export var data: Resource
 @export var textures: Array[Texture2D] = []:
 	set(value):
+		var previous := textures
 		textures = value
-		if is_inside_tree():
-			update_material()
+		if not is_node_ready(): return
+		for i in 4:
+			var old: Texture2D = previous[i] if i < previous.size() else null
+			var current: Texture2D = textures[i] if i < textures.size() else null
+			if old != current or is_same(previous, value):
+				update_layer(i)
 @export_group("النباتات والعشب | Foliage / Grass")
 @export_enum("Off / معطل", "Texture X / خامة X", "PackedScene / مشهد") var foliage_mode: int = 0:
 	set(value):
@@ -92,6 +97,7 @@ var foliage_refresh_queued := false
 var grass_cache: Texture2D
 
 func _ready() -> void:
+	if Engine.is_editor_hint(): add_to_group("_lite_terrain_editor")
 	process_physics_priority = -100
 	if not collision_enabled:
 		collision_mode = 0
@@ -142,21 +148,28 @@ func update_material() -> void:
 			img.generate_mipmaps()
 			defaults.append(ImageTexture.create_from_image(img))
 	for i in 4:
-		var tex: Texture2D = defaults[i]
-		if i < textures.size() and textures[i] != null:
-			tex = textures[i]
-			# Imported textures without mipmaps still get an automatic mip chain.
-			var source := tex.get_image()
-			if source != null and not source.has_mipmaps():
-				if source.is_compressed():
-					source.decompress()
-				if source.generate_mipmaps() == OK:
-					tex = ImageTexture.create_from_image(source)
-		material.set_shader_parameter("layer_%d" % i, tex)
+		update_layer(i)
 	material.set_shader_parameter("tile_size", tile_size)
 	if data:
 		material.set_shader_parameter("terrain_size", float(data.resolution - 1))
 		update_weights()
+
+func update_layer(i: int) -> void:
+	var tex: Texture2D = defaults[i]
+	if i < textures.size() and textures[i] != null:
+		tex = textures[i]
+		# Keep the saved reference. Rebuild the editor preview from the current import,
+		# even when Godot still holds the previous texture under the same path.
+		if Engine.is_editor_hint() and tex is CompressedTexture2D and tex.resource_path.begins_with("res://"):
+			var fresh := ResourceLoader.load(tex.resource_path, "Texture2D", ResourceLoader.CACHE_MODE_IGNORE) as Texture2D
+			if fresh: tex = fresh
+		var source := tex.get_image()
+		if source != null and not source.has_mipmaps():
+			if source.is_compressed():
+				source.decompress()
+			if source.generate_mipmaps() == OK:
+				tex = ImageTexture.create_from_image(source)
+	material.set_shader_parameter("layer_%d" % i, tex)
 
 func update_weights() -> void:
 	data.initialize()
@@ -372,29 +385,43 @@ func restore(state: Dictionary) -> void:
 	data.restore(state)
 	pending_chunks.clear()
 	pending_weights = false
-	update_weights()
-	if resized: rebuild()
+	if resized:
+		rebuild()
+		notify_property_list_changed()
 	else:
+		update_weights()
 		for key in chunks: build_chunk(key)
 		rebuild_collision()
 	rebuild_foliage()
 
-func apply_generated(heights: PackedFloat32Array, resolution: int) -> void:
+func apply_generated(heights: PackedFloat32Array, resolution: int, from_preview: bool = false) -> void:
 	var old_n: int = data.resolution
-	var old_weights: PackedColorArray = data.weights.duplicate()
+	if heights.size() != resolution * resolution: return
+	if resolution > old_n:
+		# Each cell remains one local meter, measured from the same origin.
+		var weights := PackedColorArray()
+		weights.resize(resolution * resolution)
+		weights.fill(Color(1, 0, 0, 0))
+		for z in old_n:
+			for x in old_n:
+				weights[z * resolution + x] = data.weights[z * old_n + x]
+		data.weights = weights
+		if not from_preview:
+			var extended := heights.duplicate()
+			Generator.extend_surface(extended, resolution, data.heights, old_n)
+			heights = extended
+	elif resolution < old_n:
+		# Retain the existing fit-to-map behavior for downsizing.
+		var factor := float(resolution - 1) / (old_n - 1)
+		var old_weights: PackedColorArray = data.weights.duplicate()
+		data.weights.resize(resolution * resolution)
+		for z in resolution:
+			for x in resolution:
+				data.weights[z * resolution + x] = old_weights[roundi(z / factor) * old_n + roundi(x / factor)]
+		for record in data.foliage: record.point *= factor
 	data.resolution = resolution
 	data.heights = heights.duplicate()
-	data.weights.resize(resolution * resolution)
-	for z in resolution:
-		for x in resolution:
-			var ox := roundi(float(x) / (resolution - 1) * (old_n - 1))
-			var oz := roundi(float(z) / (resolution - 1) * (old_n - 1))
-			data.weights[z * resolution + x] = old_weights[oz * old_n + ox]
-	# Maintain normalized locations when changing the map size.
-	var factor := float(resolution - 1) / (old_n - 1)
-	for record in data.foliage: record.point *= factor
-	pending_chunks.clear()
-	update_weights()
+	pending_weights = false
 	rebuild()
 	rebuild_foliage()
 	data.emit_changed()

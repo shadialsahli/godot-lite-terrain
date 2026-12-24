@@ -2,7 +2,11 @@
 
 A lightweight Godot terrain editor addon with English and Arabic interfaces, designed around touch-friendly editing.
 
-By **ALSAHLY** · Version **0.4.1** · MIT license
+By **ALSAHLY** · Version **0.4.3** · MIT license
+
+## What's new in 0.4.3
+
+Expand a map without stretching paint or moving plants. The generator keeps your old heights by default. Replacing a layer image now updates the painted surface and swatches together, including after reimport. [Read the release notes in English and Arabic](CHANGELOG.md).
 
 ## Features
 
@@ -38,7 +42,7 @@ See the [bilingual manual](addons/lite_terrain/README.md) for collision, foliage
 
 ## Compatibility and limits
 
-Tested on **Godot 4.7.1**, Windows, using the Compatibility renderer. Touch input was tested with synthetic editor events; physical Android hardware has not yet been tested. Start with a 64 meter map on modest hardware. No native extensions are required.
+Tested on **Godot 4.7.1, 4.7.2 and 4.8**, Windows, using the Compatibility renderer. Touch input was tested with synthetic editor events; physical Android hardware has not yet been tested. Start with a 64 meter map on modest hardware. No native extensions are required.
 
 Scene vegetation uses distance culling and any mesh LOD supplied by its imported models; the addon does not generate simplified versions of arbitrary scenes. Erosion is lightweight diffusion, and the sea is preview-only. Grass density LOD changes the number of visible instances at distance. The editor uses full terrain detail for accurate picking.
 
@@ -62,4 +66,6 @@ Code and documentation were developed with AI assistance. Automated runtime/edit
 
 انسخ `addons/lite_terrain` إلى مشروعك، ثم فعّل LiteTerrain من إعدادات المشروع ← الإضافات. أضف عقدة LiteTerrain وحدّدها لإظهار الأدوات. زر «تعديل الصور» يفتح نافذة اختيار صور الخامات الأربع. تفاصيل الاستخدام في [الدليل العربي والإنجليزي](addons/lite_terrain/README.md).
 
-اختُبرت على Godot 4.7.1 في Windows، ولم تُختبر بعد على هاتف فعلي. هذه حزمة الإضافة فقط دون مشروع أو ديمو.
+في الإصدار 0.4.3 يمكنك توسيع الخريطة مع حفظ مواضع الرسم والنباتات وارتفاعات الأرض. تحديث صورة الخامة يظهر مباشرة على الأجزاء المرسومة. [تفاصيل التحديث](CHANGELOG.md).
+
+اختُبرت على Godot 4.7.1 و4.7.2 و4.8 في Windows، ولم تُختبر بعد على هاتف فعلي. هذه حزمة الإضافة فقط دون مشروع أو ديمو.

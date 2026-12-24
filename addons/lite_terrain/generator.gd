@@ -4,6 +4,9 @@ extends RefCounted
 # One pure calculation used by preview, Apply and tests. No scene mutation.
 static func generate(p: Dictionary, original: Dictionary = {}) -> PackedFloat32Array:
 	var n: int = p.get("resolution", 65)
+	var old_n := int(original.get("resolution", 0))
+	var growing := old_n > 0 and n > old_n
+	var preserve := growing and bool(p.get("preserve", true))
 	var noise := FastNoiseLite.new()
 	noise.seed = int(p.get("seed", 1337))
 	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
@@ -24,7 +27,10 @@ static func generate(p: Dictionary, original: Dictionary = {}) -> PackedFloat32A
 			var d := lerpf(q.length(), maxf(absf(q.x), absf(q.y)), float(p.get("island_shape", 0.0)))
 			var falloff := pow(clampf(d, 0, 1), maxf(0.1, float(p.get("island_sharpness", 2.0))))
 			h = lerpf(h, base + amplitude * float(p.get("island_height", -0.2)), clampf(falloff * float(p.get("island_weight", 0)), 0, 1))
-			if p.get("additive", false) and not original.is_empty():
+			if growing and p.get("additive", false):
+				# Keep the original grid spacing. Outside it, continue the nearest edge.
+				h += original.heights[mini(z, old_n - 1) * old_n + mini(x, old_n - 1)]
+			elif p.get("additive", false) and not original.is_empty():
 				h += sample(original.heights, int(original.resolution), float(x) / (n - 1) * (int(original.resolution) - 1), float(z) / (n - 1) * (int(original.resolution) - 1))
 			heights[z * n + x] = h
 	# Lightweight directional diffusion, not hydraulic erosion.
@@ -47,7 +53,25 @@ static func generate(p: Dictionary, original: Dictionary = {}) -> PackedFloat32A
 				var i := z * n + x
 				var peak := maxf(source[i], maxf(maxf(source[i - 1], source[i + 1]), maxf(source[i - n], source[i + n])))
 				heights[i] = lerpf(source[i], peak, dilation)
+	# Apply after erosion so the old surface stays exact, including the boundary.
+	if preserve:
+		extend_surface(heights, n, original.heights, old_n)
 	return heights
+
+static func extend_surface(heights: PackedFloat32Array, n: int, old: PackedFloat32Array, old_n: int) -> void:
+	const BLEND := 16
+	var limit := mini(n, old_n + BLEND)
+	for z in limit:
+		for x in limit:
+			var ox := mini(x, old_n - 1)
+			var oz := mini(z, old_n - 1)
+			var edge := old[oz * old_n + ox]
+			var i := z * n + x
+			if x < old_n and z < old_n:
+				heights[i] = edge
+			else:
+				var distance := Vector2(x - ox, z - oz).length()
+				heights[i] = lerpf(edge, heights[i], smoothstep(0.0, BLEND, distance))
 
 static func sample(h: PackedFloat32Array, n: int, x: float, z: float) -> float:
 	x = clampf(x, 0, n - 1)

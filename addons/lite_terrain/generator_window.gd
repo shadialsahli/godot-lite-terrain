@@ -56,7 +56,17 @@ func setup() -> void:
 	size_menu.custom_minimum_size.y = 38
 	for label in ["64 × 64", "128 × 128", "256 × 256"]: size_menu.add_item(label)
 	form.add_child(size_menu)
-	size_menu.item_selected.connect(func(_i: int): request_preview())
+	size_menu.item_selected.connect(func(_i: int):
+		values.preserve.visible = int(parameters().resolution) > int(original.resolution)
+		request_preview())
+	var preserve := CheckBox.new()
+	preserve.custom_minimum_size.y = 38
+	preserve.button_pressed = true
+	preserve.visible = false
+	form.add_child(preserve)
+	captions.append([preserve, "حفظ الارتفاعات عند التوسيع", "Keep heights when expanding"])
+	values.preserve = preserve
+	preserve.toggled.connect(func(_on: bool): request_preview())
 	random_button = Button.new()
 	form.add_child(random_button)
 	random_button.custom_minimum_size.y = 38
@@ -203,6 +213,8 @@ func parameters() -> Dictionary:
 
 func open_for(snapshot: Dictionary, lang: String) -> void:
 	original = snapshot.duplicate(true)
+	values.preserve.set_pressed_no_signal(true)
+	values.preserve.visible = false
 	size_menu.select(maxi(0, [65, 129, 257].find(int(snapshot.resolution))))
 	localize(lang)
 	zoom = 1.0
